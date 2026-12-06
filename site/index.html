@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-US" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STUDIO ELI UI: open-source UI library for React and .NET MAUI</title>
+<meta name="description" content="One design system, six themes, components, forms and charts for React and .NET MAUI.">
+<meta property="og:title" content="STUDIO ELI UI: open-source UI library for React and .NET MAUI">
+<meta property="og:description" content="One design system, six themes, components, forms and charts for React and .NET MAUI.">
+<meta property="og:image" content="assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/main.css">
+<script>try{var t=localStorage.getItem('se.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html"><img src="assets/mark-light.svg" alt="" width="28" height="28" data-mark>STUDIO ELI UI</a>
+<nav aria-label="Main"><a href="components.html">Components</a><a href="docs.html">Docs</a><a href="https://github.com/ElijahHudley/studioeli-ui">GitHub</a></nav></div></header>
+<main id="main">
+
+<section class="section section--flush hero"><div class="wrap">
+<p class="eyebrow">Open-source UI library</p>
+<h1>One design system for React and .NET MAUI.</h1>
+<p class="lede">Everything you need to make a website and an app look like they came from the same studio: layout, spacing, components, forms and charts. Square corners, one-pixel hairlines, IBM Plex, and exactly one accent colour per surface.</p>
+<div class="actions"><a class="btn btn--primary" href="docs.html">Get started</a><a class="btn" href="components.html">Browse components</a><a class="btn" href="https://github.com/ElijahHudley/studioeli-ui">GitHub</a></div>
+<div class="tags"><span>MIT</span><span>React 19</span><span>.NET MAUI</span><span>6 themes</span><span>WCAG 2.2 AA target</span></div>
+<div class="note"><strong>Heads up — this isn't built yet.</strong> What you're reading is the spec: the package names, commands and APIs here are the plan, and they can change before v1. The screenshots are mockups rendered from the real tokens, not captures of working code. We'd rather show you an honest plan than a fake demo.</div>
+<div class="hero__shot"><img data-hero data-light="assets/hero-paper.png" data-dark="assets/hero-extremo-dark.png" src="assets/hero-paper.png" alt="Calendar, buttons, a stock chart, a donut chart, toasts and a track list in the Paper theme" width="1600" height="1041"></div>
+</div></section>
+<section class="section"><div class="wrap">
+<p class="eyebrow">Install</p><h2>Three ways on the web, one on MAUI</h2>
+<p class="lede">Every mode reads the same tokens, so whichever you pick, things look the same.</p>
+<div class="tabs" data-tabs><div role="tablist" aria-label="Install"><button role="tab" id="inst-t0" aria-controls="inst-p0" aria-selected="true" tabindex="0">React</button><button role="tab" id="inst-t1" aria-controls="inst-p1" aria-selected="false" tabindex="-1">CSS only</button><button role="tab" id="inst-t2" aria-controls="inst-p2" aria-selected="false" tabindex="-1">Registry</button><button role="tab" id="inst-t3" aria-controls="inst-p3" aria-selected="false" tabindex="-1">.NET MAUI</button></div><div role="tabpanel" id="inst-p0" aria-labelledby="inst-t0"><div class="code"><pre><code><span class="c"># Planned package names. Not published yet (see the status note).</span>
+pnpm add @studioeli/ui
+
+<span class="c"># app entry</span>
+import &quot;@studioeli/tokens/css/tokens.css&quot;;
+import &quot;@studioeli/tokens/fonts/fonts.css&quot;;
+import &quot;@studioeli/ui/styles.css&quot;;</code></pre><button class="copy" type="button">Copy</button></div></div><div role="tabpanel" id="inst-p1" aria-labelledby="inst-t1" hidden><div class="code"><pre><code>pnpm add @studioeli/css
+
+<span class="c">&lt;!-- &lt;html lang=&quot;en-US&quot; data-theme=&quot;paper&quot; data-accent=&quot;signal&quot;&gt; --&gt;</span>
+&lt;button class=&quot;se-button se-button--primary&quot;&gt;Book a sitting&lt;/button&gt;</code></pre><button class="copy" type="button">Copy</button></div></div><div role="tabpanel" id="inst-p2" aria-labelledby="inst-t2" hidden><div class="code"><pre><code><span class="c"># components.json</span>
+&quot;registries&quot;: { &quot;@studioeli&quot;: &quot;https://&lt;registry-host&gt;/r/{name}.json&quot; }
+
+npx shadcn@latest add @studioeli/button</code></pre><button class="copy" type="button">Copy</button></div></div><div role="tabpanel" id="inst-p3" aria-labelledby="inst-t3" hidden><div class="code"><pre><code>dotnet add package StudioEli.UI
+
+<span class="c">// MauiProgram.cs</span>
+builder
+    .UseMauiApp&lt;App&gt;()
+    .UseStudioEliUI(options =&gt; { options.Theme = SeTheme.Paper; });</code></pre><button class="copy" type="button">Copy</button></div></div></div>
+</div></section>
+<section class="section"><div class="wrap">
+<p class="eyebrow">What you get</p><h2>What's in the box</h2>
+<div class="grid grid--3">
+<div class="feature"><span class="n">01</span><h3>One token source</h3><p>Colour, type, spacing and motion all live in a single DTCG file. Style Dictionary writes CSS, SCSS, TypeScript, XAML and C# from it — change a token once and every platform picks it up.</p></div>
+<div class="feature"><span class="n">02</span><h3>Six themes</h3><p>Paper, Midnight, Neutral light and dark, Extremo dark and light. Themes swap token values; components themselves never change.</p></div>
+<div class="feature"><span class="n">03</span><h3>Same names everywhere</h3><p>A component is called the same thing, with the same props and states, on both platforms. React variant unions map straight to C# enums, so porting is mostly renaming.</p></div>
+<div class="feature"><span class="n">04</span><h3>Forms and charts</h3><p>Form, FormField, FormSteps and FieldArray, all validating in the same order. Plus lines, bars, pies, radar, heatmaps and stock charts.</p></div>
+<div class="feature"><span class="n">05</span><h3>Accessibility, written in</h3><p>React Aria Components handle behaviour on the web, and keyboard, focus and screen-reader rules are written per component instead of bolted on later. Target: WCAG 2.2 AA.</p></div>
+<div class="feature"><span class="n">06</span><h3>The pieces other kits make you build</h3><p>Calendar, range calendar, date and time fields, clocks, countdown, stopwatch, command palette, carousel and more — designed to the same rules, so nothing sticks out.</p></div>
+</div></div></section>
+<section class="section"><div class="wrap">
+<p class="eyebrow">Themes</p><h2>Try a theme on this page</h2>
+<p class="lede">These buttons just set <code>data-theme</code> on the root element. There's no more magic than that — try one.</p>
+<div class="themes"><button type="button" data-theme-btn="paper" aria-pressed="true"><span class="chip" style="background:#F2F1EF"><i style=background:#0072CE></i></span><span class="name">Paper</span></button><button type="button" data-theme-btn="midnight" aria-pressed="false"><span class="chip" style="background:#0A0E14"><i style=background:#2E9BFF></i></span><span class="name">Midnight</span></button><button type="button" data-theme-btn="neutral-light" aria-pressed="false"><span class="chip" style="background:#FFFFFF"><i style=background:#0077CC></i></span><span class="name">Neutral light</span></button><button type="button" data-theme-btn="neutral-dark" aria-pressed="false"><span class="chip" style="background:#000000"><i style=background:#00AAFF></i></span><span class="name">Neutral dark</span></button><button type="button" data-theme-btn="extremo-dark" aria-pressed="false"><span class="chip" style="background:#000000"><i style=background:#00AAFF></i></span><span class="name">Extremo dark</span></button><button type="button" data-theme-btn="extremo-light" aria-pressed="false"><span class="chip" style="background:#FFFFFF"><i style=background:#00AAFF></i></span><span class="name">Extremo light</span></button></div></div></section>
+<section class="section"><div class="wrap">
+<p class="eyebrow">Components</p><h2>116 mocked up so far</h2>
+<div class="grid grid--4"><div><h3>Core</h3><p>55 components</p></div><div><h3>Date and time</h3><p>11 components</p></div><div><h3>Forms</h3><p>7 components</p></div><div><h3>Motifs</h3><p>6 components</p></div><div><h3>Patterns</h3><p>10 components</p></div><div><h3>Conversation</h3><p>5 components</p></div><div><h3>Media</h3><p>7 components</p></div><div><h3>Charts</h3><p>15 components</p></div></div>
+<p class="count"><a href="components.html">See every component</a></p></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Code is MIT. IBM Plex fonts are under SIL OFL 1.1. Still pre-release — names, APIs and packages can change before v1.</p>
+<ul><li><a href="https://github.com/ElijahHudley/studioeli-ui">GitHub</a></li><li><a href="https://github.com/ElijahHudley/studioeli-ui/issues">Issues</a></li><li><a href="https://x.com/0x1jah">X</a></li><li><a href="docs.html">Docs</a></li><li><a href="components.html">Components</a></li></ul>
+</div></footer>
+<script src="js/site.js" defer></script>
+</body></html>

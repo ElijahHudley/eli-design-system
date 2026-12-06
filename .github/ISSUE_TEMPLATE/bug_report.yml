@@ -1,0 +1,29 @@
+name: Bug report
+description: Something is broken or looks wrong
+labels: [bug]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [React (web), .NET MAUI, Tokens, Website]
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Package and version }
+    validations: { required: true }
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme
+      options: [paper, midnight, neutral-light, neutral-dark, extremo-dark, extremo-light]
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Add a screenshot. Say which OS, browser or device.
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes: { label: Steps to reproduce }
+    validations: { required: true }

@@ -1,0 +1,57 @@
+// Reset + page ground. Colours come only from --se-* variables in css/tokens.css.
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+
+  @media (prefers-reduced-motion: reduce) { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--se-bg);
+  color: var(--se-ink);
+  font: 400 14px/1.65 var(--se-font-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--se-font-display);
+  font-weight: 700;
+  line-height: .95;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+}
+
+h1 { font-size: clamp(44px, 8vw, 96px); }
+h2 { font-size: clamp(30px, 4.4vw, 52px); }
+h3 { font-size: 24px; }
+
+p { margin: 0 0 1em; color: var(--se-ink-dim); max-width: 68ch; }
+
+a {
+  color: var(--se-accent-text);
+  text-underline-offset: 3px;
+
+  &:hover { text-decoration-thickness: 2px; }
+}
+
+:focus-visible { outline: 2px solid var(--se-accent-text); outline-offset: 2px; }
+
+code, pre, kbd { font-family: var(--se-font-mono); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip {
+  position: absolute; left: 12px; top: -48px; z-index: 100;
+  background: var(--se-accent); color: var(--se-on-accent); padding: 10px 14px;
+
+  &:focus { top: 12px; }
+}

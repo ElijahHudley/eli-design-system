@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+*.png  binary
+*.jpg  binary
+*.webp binary
+*.woff2 binary
+*.zip  binary
+*.nupkg binary
+*.svg  text
+
+# Keep vendored fonts and generated files out of language stats and diffs
+site/assets/fonts/** linguist-vendored
+site/css/*.css linguist-generated
+site/assets/screenshots/** linguist-generated
+web/packages/tokens/** linguist-generated=false

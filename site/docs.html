@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-US" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docs · STUDIO ELI UI</title>
+<meta name="description" content="Install and configure STUDIO ELI UI for React and .NET MAUI.">
+<meta property="og:title" content="Docs · STUDIO ELI UI">
+<meta property="og:description" content="Install and configure STUDIO ELI UI for React and .NET MAUI.">
+<meta property="og:image" content="assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/main.css">
+<script>try{var t=localStorage.getItem('se.theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html"><img src="assets/mark-light.svg" alt="" width="28" height="28" data-mark>STUDIO ELI UI</a>
+<nav aria-label="Main"><a href="components.html">Components</a><a href="docs.html" aria-current="page">Docs</a><a href="https://github.com/ElijahHudley/studioeli-ui">GitHub</a></nav></div></header>
+<main id="main">
+<div class="wrap doc"><aside aria-label="On this page"><a href="#root">Root attributes</a><a href="#web">Web</a><a href="#maui">MAUI</a><a href="#themes">Themes</a><a href="#fonts">Fonts</a><a href="#layout">Repo layout</a><a href="#status">Status</a></aside><article>
+<p class="eyebrow">Docs</p><h1>Getting started</h1>
+<p class="lede">The short version of the React and MAUI guides. The long versions live in the handoff folder.</p><div class="note"><strong>Heads up — this isn't built yet.</strong> What you're reading is the spec: the package names, commands and APIs here are the plan, and they can change before v1. The screenshots are mockups rendered from the real tokens, not captures of working code. We'd rather show you an honest plan than a fake demo.</div>
+<h2 id="root">Root attributes</h2>
+<p>Theme and accent go on the root element. There's no per-component theme switch — and that's deliberate.</p>
+<div class="code"><pre><code>&lt;html lang=&quot;en-US&quot; data-theme=&quot;paper&quot; data-accent=&quot;signal&quot; data-density=&quot;comfortable&quot;&gt;</code></pre><button class="copy" type="button">Copy</button></div>
+<h2 id="web">Web</h2>
+<h3>Load order</h3>
+<ol><li><code>tokens.css</code>, before any app CSS.</li><li><code>fonts.css</code>, self-hosted woff2 with <code>font-display: swap</code>.</li><li>Component CSS for the mode you chose.</li><li>Your own CSS. Library rules sit in cascade layers, so yours wins without <code>!important</code>.</li></ol>
+<h3>Modes</h3>
+<table><tr><th>Mode</th><th>Use when</th><th>Package</th></tr>
+<tr><td>CSS only</td><td>Static HTML, any framework</td><td><code>@studioeli/css</code></td></tr>
+<tr><td>React package</td><td>React 19 apps</td><td><code>@studioeli/ui</code></td></tr>
+<tr><td>Registry</td><td>You want to own the source (shadcn style)</td><td><code>npx shadcn@latest add @studioeli/button</code></td></tr></table>
+<div class="code"><pre><code><span class="c"># Planned package names. Not published yet (see the status note).</span>
+pnpm add @studioeli/ui
+
+<span class="c"># app entry</span>
+import &quot;@studioeli/tokens/css/tokens.css&quot;;
+import &quot;@studioeli/tokens/fonts/fonts.css&quot;;
+import &quot;@studioeli/ui/styles.css&quot;;</code></pre><button class="copy" type="button">Copy</button></div>
+<h2 id="maui">MAUI</h2>
+<p>It targets <code>net10.0-*</code> and <code>net11.0-*</code> for Android, iOS, Mac Catalyst and Windows. Fonts get embedded and registered with a single builder call.</p>
+<div class="code"><pre><code>dotnet add package StudioEli.UI
+
+<span class="c">// MauiProgram.cs</span>
+builder
+    .UseMauiApp&lt;App&gt;()
+    .UseStudioEliUI(options =&gt; { options.Theme = SeTheme.Paper; });</code></pre><button class="copy" type="button">Copy</button></div>
+<div class="code"><pre><code><span class="c">&lt;!-- App.xaml --&gt;</span>
+&lt;ResourceDictionary.MergedDictionaries&gt;
+  &lt;se:StudioEliResources /&gt;
+&lt;/ResourceDictionary.MergedDictionaries&gt;</code></pre><button class="copy" type="button">Copy</button></div>
+<p>Reference theme values with <code>{DynamicResource Se.*}</code> so a theme swap applies at runtime — no restart needed.</p>
+<h2 id="themes">Themes</h2>
+<table><tr><th>Theme</th><th>Family</th><th>For</th></tr>
+<tr><td><code>paper</code>, <code>midnight</code></td><td>STUDIO ELI</td><td>Public sites and client apps</td></tr>
+<tr><td><code>neutral-light</code>, <code>neutral-dark</code></td><td>Neutral</td><td>Admin and tools</td></tr>
+<tr><td><code>extremo-dark</code>, <code>extremo-light</code></td><td>Extremo</td><td>Media and creation apps</td></tr></table>
+<h2 id="fonts">Fonts</h2>
+<p>IBM Plex Mono for text, IBM Plex Sans Condensed (uppercase) for display. Both are under SIL OFL 1.1 — if you redistribute the fonts, ship the licence files with them.</p>
+<h2 id="layout">Repo layout</h2>
+<div class="code"><pre><code>studioeli-ui/
+  tokens/   DTCG source, shared by both platforms
+  web/      packages: tokens, css, icons, ui, ui-media, ui-admin; apps: docs, registry
+  maui/     StudioEli.UI, StudioEli.UI.Media, StudioEli.UI.Admin, Gallery
+  site/     this website (GitHub Pages)</code></pre><button class="copy" type="button">Copy</button></div>
+<h2 id="status">Status</h2>
+<p>The spec and the design are done. Implementation hasn't started. Open questions are tracked in the handoff folder.</p>
+</article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Code is MIT. IBM Plex fonts are under SIL OFL 1.1. Still pre-release — names, APIs and packages can change before v1.</p>
+<ul><li><a href="https://github.com/ElijahHudley/studioeli-ui">GitHub</a></li><li><a href="https://github.com/ElijahHudley/studioeli-ui/issues">Issues</a></li><li><a href="https://x.com/0x1jah">X</a></li><li><a href="docs.html">Docs</a></li><li><a href="components.html">Components</a></li></ul>
+</div></footer>
+<script src="js/site.js" defer></script>
+</body></html>

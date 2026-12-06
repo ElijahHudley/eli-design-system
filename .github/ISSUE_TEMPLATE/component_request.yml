@@ -1,0 +1,28 @@
+name: Component request
+description: Propose a new component
+labels: [component]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: One name, identical on web and MAUI.
+    validations: { required: true }
+  - type: textarea
+    id: purpose
+    attributes: { label: What it is for }
+    validations: { required: true }
+  - type: textarea
+    id: states
+    attributes:
+      label: Props and states
+      description: Props, variants, and the states it needs (hover, pressed, focus, disabled, error...).
+  - type: textarea
+    id: a11y
+    attributes:
+      label: Keyboard and screen-reader behaviour
+  - type: textarea
+    id: mockup
+    attributes:
+      label: Mockup or reference
+      description: Attach an image. Existing similar components are fine.
